@@ -1,0 +1,9 @@
+fastapi~=0.168.3
+pydantic~=2.14.4
+pymupdf~=2.2
+
+tiktoken~=0.14.0
+
+fastembed~=0.10.0
+
+chromadb~=1.5.9
