@@ -9,14 +9,16 @@ from app.utils.file_validator import (
 )
 
 from app.services.file_service import save_uploaded_file
-
+from app.services.text_cleaner import clean_extracted_document
+from app.services.text_chunker import chunk_document
+from app.services.embedding_service import generate_embeddings
+from app.services.vector_store import store_embeddings
 
 router = APIRouter()
 
 
-@router.post("/upload", response_model=ExtractedDocument)
+@router.post("/upload")
 async def upload_document(file: UploadFile = File(...)):
-
     # Step 1: Validate extension
     validate_file_extension(file)
 
@@ -45,4 +47,23 @@ async def upload_document(file: UploadFile = File(...)):
             detail=f"Document extraction failed: {str(error)}"
         )
 
-    return extracted_document
+    try:
+        cleaned_document = clean_extracted_document(extracted_document)
+        chunks = chunk_document(cleaned_document)
+        embeddings = generate_embeddings(chunks)
+        stored_records = store_embeddings(chunks, embeddings)
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Document processing failed: {str(error)}"
+        )
+
+    return {
+        "document": cleaned_document,
+        "total_chunks": len(chunks),
+        "chunks": chunks,
+        "total_embeddings": len(embeddings),
+        "embedding_dimensions": len(embeddings[0]) if embeddings else 0,
+        "total_records_in_collection": stored_records
+    }
