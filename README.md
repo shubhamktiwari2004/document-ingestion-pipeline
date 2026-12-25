@@ -16,6 +16,8 @@ DocumentFlow transforms ordinary documents into **searchable vector representati
 
 The result? Documents prepared for semantic search and future AI-powered question answering.
 
+![DocumentFlow Architecture](docs/images/shubhamktiwari2004-document-ingestion-pipeline-diagram.png)
+
 <details>
 <summary><strong>💡 Why are we building this?</strong></summary>
 
@@ -41,6 +43,7 @@ DocumentFlow prepares document content for semantic retrieval by converting text
 
 The architecture of DocumentFlow, showing its application layers,
 processing components, supporting technologies and storage.
+
 
 <p align="center">
   <img
